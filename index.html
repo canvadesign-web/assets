@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Download Assets ZIP</title>
+  <style>
+    body {margin:0;display:flex;justify-content:center;align-items:center;height:100vh;background:#0f1724;color:#e6eef6;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;}
+    button {padding:16px 32px;font-size:20px;border:none;border-radius:10px;background:#06b6d4;color:#022;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(2,6,23,.6);}
+    button:hover {background:#0891b2;}
+  </style>
+</head>
+<body>
+  <button id="downloadZip">Download</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script>
+    // Automatically fetch all files from the provided ZIP (assets.zip)
+    // and repackage them for download.
+
+    document.getElementById('downloadZip').addEventListener('click', async () => {
+      try {
+        const response = await fetch('assets.zip');
+        if (!response.ok) throw new Error('Could not load assets.zip');
+        const blob = await response.blob();
+        saveAs(blob, 'assets.zip');
+      } catch (error) {
+        alert('Error: ' + error.message + '\nMake sure assets.zip is uploaded in the same folder as this HTML file.');
+      }
+    });
+  </script>
+</body>
+</html>
